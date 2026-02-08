@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ammy Cosmetic | Belleza Premium Colombia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    /* Performance: use a static gradient to avoid continuous repaints */
+    body{background:linear-gradient(-45deg,#f8d7e8 0%,#e8d5f2 25%,#d9c4e8 50%,#fde8c6 75%,#f5d4d8 100%);color:#5c4a6b;line-height:1.6;overflow-x:hidden;font-family:'Inter',sans-serif}
+    html{scroll-behavior:smooth}
+
+    @keyframes gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* Respect system motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *{animation:none!important;transition:none!important}
+    }
+
+    /* Lessen heavy backdrop-filter and shadow for performance */
+    nav{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,rgba(248,215,232,.98),rgba(232,213,242,.98),rgba(217,196,232,.98));box-shadow:0 2px 12px rgba(150,120,160,.12);border-bottom:2px solid rgba(200,150,180,.3)}
+    nav ul{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:18px 60px;max-width:1600px;margin:0 auto}
+    /* Keep logo static to avoid continuous repaints */
+    .logo-nav{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.6rem;background:linear-gradient(135deg,#c77d9e,#d89fb5,#e8bfd0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;text-shadow:0 1px 4px rgba(160,100,140,.15)}
+    .logo-nav img{height:50px;width:50px;border-radius:50%;box-shadow:0 4px 10px rgba(160,100,140,.2);border:3px solid #ffffff}
+    nav ul > div{display:flex;justify-content:center;gap:40px}
+    nav li{position:relative}
+    nav a{text-decoration:none;color:#7a5a8a;font-weight:700;font-size:.95rem;letter-spacing:.3px;transition:all .3s ease;text-transform:uppercase;filter:drop-shadow(0 1px 3px rgba(0,0,0,.08))}
+    nav a:hover{color:#c77d9e;transform:scale(1.05);text-shadow:0 0 6px rgba(199,125,158,.2)}
+    nav a::after{content:'';position:absolute;width:0;height:3px;background:linear-gradient(90deg,#c77d9e,#d89fb5);left:0;bottom:-10px;transition:.3s;border-radius:2px}
+    nav a:hover::after{width:100%}
+    .whatsapp-nav{background:linear-gradient(135deg,#c77d9e,#d89fb5,#e8bfd0);color:#ffffff;padding:12px 26px;border-radius:50px;font-weight:800;font-size:.95rem;white-space:nowrap;transition:all .3s ease;box-shadow:0 6px 20px rgba(160,100,140,.2);text-transform:uppercase;letter-spacing:.6px;border:2px solid rgba(255,255,255,.6)}
+    .whatsapp-nav:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 10px 30px rgba(160,100,140,.28)}
+
+    /* Reduce backdrop-filter; keep light decorative elements */
+    header{padding:180px 60px 140px;text-align:center;background:linear-gradient(135deg,rgba(248,215,232,.9),rgba(232,213,242,.9),rgba(217,196,232,.9));position:relative;overflow:hidden}
+    header::before{content:'';position:absolute;top:-40%;right:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,20,147,.2),transparent);border-radius:50%;animation:float 7s ease-in-out infinite}
+    header::after{content:'';position:absolute;bottom:-40%;left:-10%;width:450px;height:450px;background:radial-gradient(circle,rgba(168,85,247,.2),transparent);border-radius:50%;animation:float 9s ease-in-out infinite;animation-direction:reverse}
+    .header-content{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+
+    .logo-header{width:220px;height:220px;margin:0 auto 50px;border-radius:50%;background:linear-gradient(135deg,#e8bfd0,#d89fb5,#d4a8be,#dab8c8);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(160,100,140,.15);border:5px solid rgba(255,255,255,.95);overflow:hidden;position:relative}
+    .logo-header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent);border-radius:50%;z-index:0}
+    .logo-header img{width:95%;height:95%;object-fit:cover;border-radius:50%;position:relative;z-index:1;display:block}
+
+    header h1{font-size:5rem;margin-bottom:15px;font-family:'Playfair Display',serif;font-weight:900;background:linear-gradient(135deg,#a06a8a,#c77d9e,#d89fb5,#d4a8be,#c77d9e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px;animation:scaleIn 1s ease;filter:drop-shadow(0 2px 6px rgba(160,100,140,.2));text-shadow:1px 1px 2px rgba(0,0,0,.08)}
+    header .subtitle{font-size:1.6rem;background:linear-gradient(90deg,#a06a8a,#d4a8be);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;margin-bottom:25px;letter-spacing:2px;animation:slideDown 1.2s ease;filter:drop-shadow(0 1px 3px rgba(160,100,140,.12))}
+    header p{font-size:1.2rem;max-width:750px;margin:0 auto 60px;color:#6a5880;font-weight:600;line-height:2;animation:fadeUp 1.4s ease;filter:drop-shadow(0 1px 3px rgba(0,0,0,.15));text-shadow:0 0 1px rgba(0,0,0,.05)}
+
+    .badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-top:60px}
+    .badge{background:linear-gradient(135deg,rgba(232,191,208,.85),rgba(224,191,212,.85));border-radius:25px;padding:40px 30px;text-align:center;box-shadow:0 6px 20px rgba(160,100,140,.1);transition:all .3s ease;border:2px solid rgba(255,255,255,.7);backdrop-filter:none}
+    .badge:nth-child(1){animation-delay:.15s}
+    .badge:nth-child(2){animation-delay:.25s}
+    .badge:nth-child(3){animation-delay:.35s}
+    .badge:nth-child(4){animation-delay:.45s}
+    .badge:hover{transform:translateY(-15px) scale(1.1) rotate(-2deg);border-color:#ffff00;box-shadow:0 25px 70px rgba(255,20,147,.4);animation:glow 1.5s ease-in-out infinite}
+    .badge strong{font-size:1.25rem;color:#a06a8a;display:block;margin-bottom:10px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.06)}
+    .badge{font-size:1rem;color:#5c4a6b;font-weight:800;text-shadow:0 0 1px rgba(0,0,0,.04)}
+
+    section{padding:130px 60px;max-width:1600px;margin:0 auto}
+
+    .card{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(248,215,232,.2),rgba(232,213,242,.15));border-radius:30px;padding:70px 40px;margin-bottom:50px;box-shadow:0 8px 24px rgba(160,100,140,.08);border:2px solid rgba(255,255,255,.8);transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden;will-change:transform,opacity}
+    .card::before{content:'';position:absolute;top:-60%;right:-60%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,20,147,.15),transparent);border-radius:50%;animation:float 6s ease-in-out infinite}
+    .card::after{content:'';position:absolute;bottom:-40%;left:-40%;width:350px;height:350px;background:radial-gradient(circle,rgba(168,85,247,.12),transparent);border-radius:50%;animation:float 8s ease-in-out infinite;animation-direction:reverse}
+    .card:hover{transform:translateY(-15px);box-shadow:0 40px 120px rgba(255,20,147,.35);border-color:#ffff00}
+
+    .card h2{text-align:center;font-size:3.8rem;margin-bottom:40px;font-family:'Playfair Display',serif;background:linear-gradient(135deg,#a06a8a,#c77d9e,#d89fb5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;letter-spacing:3px;animation:slideDown 1s ease;text-shadow:1px 1px 3px rgba(0,0,0,.08);filter:drop-shadow(0 2px 5px rgba(160,100,140,.12))}
+    .card p{text-align:center;font-size:1.1rem;margin-bottom:25px;color:#5c4a6b;font-weight:600;animation:fadeUp 1.2s ease;line-height:1.8}
+
+    ul{list-style:none;max-width:750px;margin:70px auto}
+    ul{list-style:none;max-width:750px;margin:70px auto}
+    /* Make entire list row clickable and preserve layout */
+    ul li{display:block;padding:0;margin-bottom:8px}
+    ul li a{display:flex;justify-content:space-between;padding:18px 16px;border-bottom:2px solid rgba(160,100,140,.12);font-size:1.1rem;align-items:center;gap:25px;animation:slideRight .7s ease backwards;transition:background .25s ease,transform .18s ease;background:linear-gradient(90deg,transparent,rgba(232,213,242,.08),transparent);border-radius:10px;color:inherit;text-decoration:none}
+    ul li a:hover{background:linear-gradient(90deg,transparent,rgba(232,213,242,.14),transparent);transform:translateY(-2px);border-color:#c77d9e}
+    ul li span{font-weight:700;color:#5c4a6b;flex:1;font-size:1.05rem}
+    ul li strong{color:#a06a8a;font-weight:900;font-size:1.4rem;white-space:nowrap;background:linear-gradient(135deg,#a06a8a,#c77d9e,#d89fb5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 1px 3px rgba(160,100,140,.15))}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;margin-top:60px}
+    .box{background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffb6d9);border-radius:25px;padding:35px 25px;text-align:center;font-weight:700;border:3px dashed rgba(255,20,147,.4);transition:transform .25s ease;color:#ffffff;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 20px rgba(255,20,147,.12);position:relative;overflow:hidden}
+    .box::before{content:'';position:absolute;top:-50%;left:-50%;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.3),transparent);border-radius:50%;animation:float 4s ease-in-out infinite}
+    .box:nth-child(1){animation-delay:.15s}
+    .box:nth-child(2){animation-delay:.25s}
+    .box:nth-child(3){animation-delay:.35s}
+    .box:nth-child(4){animation-delay:.45s}
+    .box:hover{transform:translateY(-20px) rotate(5deg) scale(1.12);background:linear-gradient(135deg,#ff69b4,#ffb6d9,#ff1493);border-color:#ffff00;box-shadow:0 30px 80px rgba(255,20,147,.45);filter:drop-shadow(0 5px 15px rgba(0,0,0,.2))}
+
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px;margin-top:60px}
+    .step{background:linear-gradient(135deg,rgba(255,182,220,.85),rgba(255,192,203,.8),rgba(255,182,217,.8));border-radius:25px;padding:40px 20px;text-align:center;box-shadow:0 10px 28px rgba(255,20,147,.12);transition:transform .25s ease;border:2px solid rgba(255,255,255,.85);position:relative;overflow:hidden;will-change:transform}
+    .step::before{content:'';position:absolute;top:-50%;left:-50%;width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent);border-radius:50%;animation:float 5s ease-in-out infinite}
+    .step:nth-child(1){animation-delay:.15s}
+    .step:nth-child(2){animation-delay:.25s}
+    .step:nth-child(3){animation-delay:.35s}
+    .step:nth-child(4){animation-delay:.45s}
+    .step:hover{transform:translateY(-18px) scale(1.08);border-color:#ffff00;box-shadow:0 30px 90px rgba(255,20,147,.35)}
+    .step span{font-size:4rem;background:linear-gradient(135deg,#ff1493,#ff69b4,#ffb6d9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;filter:drop-shadow(0 3px 8px rgba(0,0,0,.1))}
+    .step p{color:#ffffff;font-weight:900;margin-top:18px;font-size:1.2rem;position:relative;z-index:1;text-shadow:2px 2px 4px rgba(0,0,0,.4)}
+
+    details{background:linear-gradient(135deg,rgba(255,182,220,.8),rgba(255,192,203,.7));border-radius:18px;padding:35px;margin-bottom:18px;box-shadow:0 12px 35px rgba(255,20,147,.15);border:2px solid rgba(255,255,255,.7);cursor:pointer;transition:all .4s ease;backdrop-filter:blur(12px)}
+    details:hover{border-color:#ffff00;box-shadow:0 18px 55px rgba(255,20,147,.3);transform:translateX(8px);background:linear-gradient(135deg,rgba(255,182,220,.9),rgba(255,192,203,.85))}
+    summary{font-weight:800;cursor:pointer;color:#ff1493;font-size:1.15rem;padding:5px 0;transition:all .3s;display:flex;align-items:center;user-select:none;filter:drop-shadow(0 2px 4px rgba(255,20,147,.2))}
+    summary:before{content:'▶';margin-right:15px;font-size:1rem;transition:transform .4s;color:#ff69b4;font-weight:900}
+    details[open] summary:before{transform:rotate(90deg);color:#ff1493}
+    summary:hover{color:#ff69b4;transform:scale(1.05)}
+    details p{text-align:left;margin-top:20px;color:#ffffff;font-size:.95rem;line-height:2;font-weight:700;text-shadow:1px 1px 3px rgba(0,0,0,.3)}
+
+    .cta{background:linear-gradient(135deg,#ff1493 0%,#ff69b4 30%,#ffb6d9 60%,#ffc0cb 100%);color:#ffffff;padding:120px 70px;border-radius:30px;text-align:center;box-shadow:0 40px 120px rgba(255,20,147,.45);position:relative;overflow:hidden;animation:slideUp 1s ease;border:3px solid rgba(255,255,255,.8)}
+    .cta::before{content:'';position:absolute;top:-50%;right:-50%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.15),transparent);border-radius:50%;animation:float 7s ease-in-out infinite}
+    .cta::after{content:'';position:absolute;bottom:-50%;left:-50%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.15),transparent);border-radius:50%;animation:float 9s ease-in-out infinite;animation-direction:reverse}
+    .cta h2{font-size:4rem;margin-bottom:25px;font-family:'Playfair Display',serif;font-weight:900;letter-spacing:3px;position:relative;z-index:1;animation:bounce 2.5s ease-in-out infinite;text-shadow:3px 3px 6px rgba(0,0,0,.2);filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))}
+    .cta p{font-size:1.3rem;margin-bottom:50px;font-weight:700;line-height:2;position:relative;z-index:1;text-shadow:2px 2px 4px rgba(0,0,0,.15)}
+    .cta-buttons{display:flex;gap:25px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+    .cta a{display:inline-block;background:#ffffff;color:#ff1493;padding:20px 55px;border-radius:50px;text-decoration:none;font-size:1.1rem;font-weight:900;transition:all .5s cubic-bezier(.34,1.56,.64,1);text-transform:uppercase;letter-spacing:1px;box-shadow:0 15px 40px rgba(0,0,0,.25);border:3px solid rgba(255,255,255,.9);filter:drop-shadow(0 3px 8px rgba(0,0,0,.2))}
+    .cta a:hover{background:#ffff00;color:#ff1493;transform:translateY(-8px) scale(1.12);box-shadow:0 25px 70px rgba(0,0,0,.35);animation:glow 1.5s ease-in-out infinite}
+    .cta a.secondary{background:transparent;border:4px solid #ffffff;color:#ffffff}
+    .cta a.secondary:hover{background:#ffffff;color:#ff1493;border-color:#ffffff}
+
+    footer{text-align:center;padding:80px 60px;background:linear-gradient(135deg,#ff69b4,#ffb6d9);color:#ffffff;font-size:1rem;font-weight:700;letter-spacing:1px;box-shadow:0 -10px 40px rgba(255,20,147,.3)}
+    footer p{margin-bottom:15px;text-shadow:1px 1px 3px rgba(0,0,0,.3);filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));font-weight:800}
+    .footer-links{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin-top:25px;font-size:1rem}
+    .footer-links a{color:#ffffff;text-decoration:none;transition:all .3s;font-weight:800;text-shadow:1px 1px 3px rgba(0,0,0,.2)}
+    .footer-links a:hover{color:#ffff00;transform:translateY(-3px);filter:drop-shadow(0 0 8px rgba(255,255,0,.6))}
+
+    .whatsapp-btn{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,#ff1493,#ff69b4,#ffb6d9);color:#ffffff;border-radius:50%;width:72px;height:72px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:900;box-shadow:0 12px 30px rgba(255,20,147,.28);z-index:999;font-size:1.8rem;transition:transform .18s ease,border-color .2s ease;border:4px solid #ffffff}
+    .whatsapp-btn:hover{transform:scale(1.08);box-shadow:0 18px 40px rgba(255,20,147,.35);background:linear-gradient(135deg,#ffff00,#ff69b4,#ff1493)}
+
+    @media(max-width:1024px){
+      nav ul{padding:15px 30px}
+      nav ul > div{gap:25px}
+      nav a{font-size:.9rem}
+      header{padding:140px 40px 100px}
+      .logo-header{width:180px;height:180px;margin-bottom:40px}
+      header h1{font-size:4rem}
+      header .subtitle{font-size:1.4rem}
+      header p{font-size:1.1rem}
+      .card h2{font-size:3rem}
+      .cta h2{font-size:3rem}
+      section{padding:90px 40px}
+    }
+
+    @media(max-width:768px){
+      nav ul{flex-direction:column;padding:15px 20px;gap:20px}
+      nav ul > div{flex-direction:column;width:100%;gap:15px}
+      nav a{font-size:.85rem}
+      .whatsapp-nav{width:100%;text-align:center}
+      header{padding:100px 25px 80px}
+      .header-content{max-width:100%}
+      .logo-header{width:150px;height:150px;margin-bottom:40px}
+      header h1{font-size:3rem}
+      header .subtitle{font-size:1.2rem}
+      header p{font-size:1rem;margin-bottom:30px}
+      section{padding:70px 25px}
+      .card{padding:40px 25px;margin-bottom:40px}
+      .card h2{font-size:2.3rem}
+      .cta{padding:50px 25px}
+      .cta h2{font-size:2.3rem}
+      .cta-buttons{flex-direction:column}
+      .cta a{width:100%;padding:16px 30px}
+      .whatsapp-btn{width:70px;height:70px;bottom:25px;right:25px;font-size:1.8rem}
+      .badges{grid-template-columns:1fr}
+      ul li a{flex-direction:column;align-items:flex-start}
+      ul li span{font-size:1rem}
+      ul li strong{font-size:1.2rem}
+      .grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .box{font-size:.95rem;padding:25px 20px}
+      .step{padding:30px 15px}
+      .step span{font-size:3rem}
+      details{padding:25px}
+      summary{font-size:1rem}
+    }
+
+    @media(max-width:480px){
+      nav{padding:0}
+      nav ul{padding:12px 15px;gap:12px}
+      .logo-nav{font-size:1.2rem;gap:8px}
+      .logo-nav img{height:40px;width:40px}
+      nav a{font-size:.75rem;letter-spacing:0}
+      .whatsapp-nav{padding:10px 20px;font-size:.8rem}
+      header{padding:80px 15px 60px}
+      .logo-header{width:120px;height:120px;margin-bottom:30px}
+      header h1{font-size:2rem;margin-bottom:10px}
+      header .subtitle{font-size:.95rem;margin-bottom:15px}
+      header p{font-size:.9rem;margin-bottom:20px;line-height:1.6}
+      section{padding:50px 15px}
+      .card{padding:25px 15px;margin-bottom:25px}
+      .card h2{font-size:1.6rem;margin-bottom:20px}
+      .card p{font-size:1rem}
+      .cta{padding:35px 15px}
+      .cta h2{font-size:1.6rem;margin-bottom:15px}
+      .cta p{font-size:1rem;margin-bottom:25px}
+      .cta a{padding:14px 25px;font-size:.9rem}
+      .whatsapp-btn{width:60px;height:60px;bottom:20px;right:20px;font-size:1.5rem}
+      .badges{gap:15px}
+      .badge{padding:25px 15px;border-radius:15px}
+      .badge strong{font-size:1.05rem}
+      ul{margin:40px auto}
+      ul li a{padding:14px 12px;gap:15px}
+      details{padding:18px;margin-bottom:12px;border-radius:12px}
+      summary{font-size:.95rem}
+      .box{padding:20px 15px;font-size:.9rem;border-radius:15px}
+      .step{padding:25px 12px;border-radius:15px}
+      .step p{font-size:1rem;margin-top:12px}
+      .footer-links{gap:15px;font-size:.85rem}
+      footer{padding:50px 15px}
+    }
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}
+    @keyframes slideRight{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+    @keyframes popIn{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
+    @keyframes glow{0%,100%{filter:drop-shadow(0 0 8px rgba(255,255,0,.5))}50%{filter:drop-shadow(0 0 20px rgba(255,255,0,.8))}}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <a class="logo-nav" href="#inicio">
+      <img src="./logo.png" alt="Ammy Cosmetic" loading="lazy">
+      <span>AMMY</span>
+    </a>
+    <div>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#como">Cómo Funciona</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </div>
+    <li><a href="https://wa.me/573206185147" class="whatsapp-nav" target="_blank">📱 COMPRAR</a></li>
+  </ul>
+</nav>
+
+<header id="inicio">
+  <div class="header-content">
+    <div class="logo-header">
+      <img src="./logo.png" alt="Ammy Cosmetic Logo" loading="lazy">
+    </div>
+    <h1>AMMY COSMETIC</h1>
+    <div class="subtitle">Cajas Premium & Personalizadas — Calidad que enamora</div>
+    <p>Regala (o regálate) una experiencia de belleza. Nuestras cajas incluyen productos originales seleccionados por expertas, con opciones personalizadas y envío express. Compra fácil por WhatsApp y recibe atención personalizada.</p>
+
+    <div class="badges">
+      <div class="badge"><strong>✨ 100% PREMIUM</strong>Productos originales y seleccionados por expertas</div>
+      <div class="badge"><strong>💖 PERSONALIZACIÓN</strong>Asesoría gratuita para crear la caja ideal</div>
+      <div class="badge"><strong>🚚 ENVÍOS EXPRESS</strong>Seguimiento y entrega en 24-72 horas</div>
+      <div class="badge"><strong>🔒 COMPRA SEGURA</strong>Pago protegido y garantía de satisfacción</div>
+    </div>
+  </div>
+</header>
+
+<section id="productos">
+  <div class="card">
+  <h2>CAJAS SORPRESA</h2>
+  <p>Deja que nuestras expertas armen una caja sorpresa perfecta: selección de marcas premium, presentación de regalo y una experiencia que encanta. Ideal para detalles y ocasiones especiales.</p>
+    <ul>
+      <li>
+        <a href="https://wa.me/573206185147?text=Hola%2C%20estoy%20interesado%20en%20la%20opci%C3%B3n%20%277%20C%C3%A1psulas%20Sorpresa%27%20de%20Ammy%20Cosmetic.%20%C2%BFC%C3%B3mo%20puedo%20comprar%3F" target="_blank" rel="noopener" aria-label="Comprar 7 Cápsulas Sorpresa por WhatsApp">
+          <span>7 Cápsulas Sorpresa</span>
+          <strong>$35.000</strong>
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/573206185147?text=Hola%2C%20estoy%20interesado%20en%20la%20opci%C3%B3n%20%2710%20C%C3%A1psulas%20Sorpresa%27%20de%20Ammy%20Cosmetic.%20%C2%BFC%C3%B3mo%20puedo%20comprar%3F" target="_blank" rel="noopener" aria-label="Comprar 10 Cápsulas Sorpresa por WhatsApp">
+          <span>10 Cápsulas Sorpresa</span>
+          <strong>$50.000</strong>
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/573206185147?text=Hola%2C%20estoy%20interesado%20en%20la%20opci%C3%B3n%20%2715%20C%C3%A1psulas%20Sorpresa%27%20de%20Ammy%20Cosmetic.%20%C2%BFC%C3%B3mo%20puedo%20comprar%3F" target="_blank" rel="noopener" aria-label="Comprar 15 Cápsulas Sorpresa por WhatsApp">
+          <span>15 Cápsulas Sorpresa</span>
+          <strong>$80.000</strong>
+        </a>
+      </li>
+      <li>
+        <a href="https://wa.me/573206185147?text=Hola%2C%20estoy%20interesado%20en%20la%20opci%C3%B3n%20%2720%20C%C3%A1psulas%20Sorpresa%27%20de%20Ammy%20Cosmetic.%20%C2%BFC%C3%B3mo%20puedo%20comprar%3F" target="_blank" rel="noopener" aria-label="Comprar 20 Cápsulas Sorpresa por WhatsApp">
+          <span>20 Cápsulas Sorpresa</span>
+          <strong>$100.000</strong>
+        </a>
+      </li>
+    </ul>
+    <p style="font-size:.95rem;color:#4a2454;margin-top:40px;font-style:italic">El regalo perfecto sin saber qué viene... ¡pero siempre encanta! ✨</p>
+  </div>
+
+  <div class="card">
+    <h2>CAJAS PERSONALIZADAS</h2>
+    <p><strong style="font-size:1.25rem;color:#c87470">Arma tu caja ideal — desde opciones económicas hasta lujo completo</strong></p>
+    <p style="font-size:.95rem;color:#4a2454">Asesórate con nuestro equipo y personaliza tamaño, marcas y presentación. Pedidos desde $10.000.</p>
+    <div class="grid">
+      <div class="box">💄 Maquillaje Premium</div>
+      <div class="box">🧴 Skincare Profesional</div>
+      <div class="box">🎀 Accesorios de Lujo</div>
+      <div class="box">🌸 Envases Personalizados</div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="card">
+    <h2>¿CÓMO FUNCIONA?</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><p>Elige o solicita asesoría gratuita</p></div>
+      <div class="step"><span>2</span><p>Confirma tu selección por WhatsApp</p></div>
+      <div class="step"><span>3</span><p>Pago seguro — varias opciones</p></div>
+      <div class="step"><span>4</span><p>Envío express y seguimiento</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="card">
+    <h2>PREGUNTAS FRECUENTES</h2>
+    <details>
+      <summary>¿Todos los productos son 100% originales?</summary>
+      <p>Sí, absolutamente. Todos nuestros productos son 100% originales y certificados. Trabajamos solo con proveedores autorizados para garantizar la máxima calidad.</p>
+    </details>
+    <details>
+      <summary>¿Realizan envíos a cualquier parte del país?</summary>
+      <p>Sí, realizamos envíos a todo Colombia. El costo del envío se acuerda según tu ubicación. También puedes recoger tu pedido si estás en Sabana de torres.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tiempo tarda el envío?</summary>
+      <p>Entre 3 y 5 días hábiles según tu ciudad. Hacemos seguimiento de tu pedido y te notificamos en cada paso del proceso.</p>
+    </details>
+    <details>
+      <summary>¿Qué métodos de pago aceptan?</summary>
+      <p>Aceptamos transferencia bancaria, Nequi, Daviplata, todas las plataformas de pago digital seguro.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cambiar mi pedido si no me agrada?</summary>
+      <p> Contáctanos y buscaremos la mejor solución para ti.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="cta">
+    <h2>Pide tu caja hoy — Asesoría gratis y envío rápido</h2>
+    <p>Compra fácil por WhatsApp y recibe atención personalizada. Somos una marca nueva dedicada a la calidad y al detalle: compras seguras, embalaje premium y entregas rápidas.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/573206185147" target="_blank" rel="noopener">💬 ORDENAR POR WHATSAPP</a>
+      <a href="https://wa.me/573206185147" target="_blank" class="secondary" rel="noopener">📞 CONSULTAR AHORA</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:5px"><strong>AMMY COSMETIC © 2026</strong></p>
+  <p> Comprometidos con tu satisfacción</p>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#com5o">Cómo Funciona</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://wa.me/573206185147" target="_blank">WhatsApp: +573206185147</a>
+  </div>
+  <p style="margin-top:20px;font-size:.85rem;color:#fff"> colombia— Atención personalizada | Envíos a todo el país | Garantía de calidad</p>
+</footer>
+
+<a class="whatsapp-btn" href="https://wa.me/573206185147" target="_blank" title="Escríbenos por WhatsApp">💬</a>
+
+</body>
+</html>
